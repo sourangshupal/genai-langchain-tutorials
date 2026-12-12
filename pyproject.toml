@@ -1,0 +1,78 @@
+[project]
+name = "genai-langchain-tutorials"
+version = "0.1.0"
+description = "A hands-on notebook series for building RAG pipelines, agents, and GenAI applications with LangChain."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+
+# Core LangChain packages.
+# The langchain/langgraph stack floats so `deepagents` (which requires
+# langchain>=1.5.2, langchain-core>=1.8.5, langgraph>=1.2.24) can resolve;
+# everything else is pinned to the versions validated in this course.
+dependencies = [
+    "langchain",
+    "langchain-core",
+    "langchain-community",
+    "langchain-text-splitters",
+    # LLM & embedding providers
+    "langchain-openai==1.1.11",
+    "openai==2.29.0",
+    "tiktoken",
+    "langchain-google-genai",
+    "google-generativeai==0.8.6",
+    "langchain-groq==1.1.2",
+    "langchain-ollama==1.0.1",
+    "langchain-huggingface==1.2.1",
+    "sentence-transformers==5.3.0",
+    "transformers==5.3.0",
+    "torch==2.10.0",
+    # Vector stores
+    "faiss-cpu==1.13.2",
+    "langchain-chroma==1.1.0",
+    "chromadb==1.5.5",
+    "langchain-pinecone==0.2.13",
+    "pinecone==7.3.0",
+    # Document loaders
+    "pypdf==6.9.0",
+    "pymupdf==1.27.2.2",
+    "beautifulsoup4==4.14.3",
+    "lxml==6.0.2",
+    "unstructured==0.21.5",
+    # Agent tooling
+    "deepagents",
+    "tavily-python==0.7.23",
+    "wikipedia==1.4.0",
+    # Utilities
+    "python-dotenv==1.2.2",
+    "numpy==2.4.3",
+    "matplotlib==3.10.8",
+    "pandas==3.0.1",
+    "seaborn==0.13.2",
+    "tqdm==4.67.3",
+    "aiohttp==3.13.3",
+    "pydantic==2.12.5",
+    "rank-bm25==0.2.2",
+    # Jupyter
+    "jupyter==1.1.1",
+    "notebook==7.5.5",
+    "ipykernel==7.2.0",
+    # RAG evaluation
+    "ragas==0.3.9",
+    "datasets==4.7.0",
+    "deepeval==3.9.3",
+    "opik==1.10.39",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-repeat",
+    "pytest-rerunfailures",
+    "pytest-xdist",
+]
+
+[tool.uv]
+package = false
+# litellm 1.95.x sdists fail to build in this environment; opik works with 1.82.x.
+constraint-dependencies = ["litellm==1.82.2"]
